@@ -15,6 +15,10 @@ vector<string> listDir(const char* path) {
     }
 
     while (dirent* entry = readdir(dp)) {
+        string name = entry->d_name;
+        if (name == "." || name == "..") {
+            continue;
+        }
         names.push_back(entry->d_name);
     }
 
@@ -31,6 +35,9 @@ int main(int argc, char* argv[]) {
     vector<string> names = listDir(argv[1]);
 
     for (string name: names) {
+        if (name == "." || name == "..") {
+            continue;
+        }
         cout << name << endl;
     }
 
