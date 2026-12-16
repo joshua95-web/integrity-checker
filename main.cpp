@@ -19,9 +19,16 @@ vector<string> listDir(const char* path) {
         if (name == "." || name == "..") {
             continue;
         }
+        string fullPath = string(path) + "/" + name;
+
+        if (entry->d_type == DT_DIR) {
+            for (string item : listDir(fullPath.c_str())) {
+                names.push_back(item);
+            }
+        } else {
         names.push_back(entry->d_name);
     }
-
+}
     closedir(dp);
     return names;
 }
